@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will It Rain Tomorrow?</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <main class="app-container">
+        <header>
+            <h1><i class="fa-solid fa-cloud-showers-heavy"></i> Will It Rain Tomorrow?</h1>
+            <p>Enter a city to get tomorrow's rain forecast powered by OpenWeather.</p>
+        </header>
+
+        <section class="search-section">
+            <form action="/weather" method="GET" class="search-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-location-dot location-icon"></i>
+                    <input type="text" name="location" placeholder="e.g. London, UK" value="<%= location || '' %>" required autocomplete="off">
+                    <button type="submit" class="search-btn" aria-label="Search"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </form>
+        </section>
+
+        <% if (error) { %>
+            <div class="error-card">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <p><%= error %></p>
+            </div>
+        <% } %>
+
+        <% if (result) { %>
+            <div class="result-card fade-in <%= result.willRain ? 'rainy' : 'clear' %>">
+                <div class="result-header">
+                    <h2><%= result.formattedLocation %></h2>
+                    <span class="date"><%= result.date %></span>
+                </div>
+                
+                <div class="prediction-container">
+                    <% if (result.willRain) { %>
+                        <div class="prediction-icon rain-icon">
+                            <i class="fa-solid fa-cloud-rain"></i>
+                        </div>
+                        <h3 class="prediction-text text-rainy">Yes, grab your umbrella! ☔</h3>
+                    <% } else { %>
+                        <div class="prediction-icon clear-icon">
+                            <i class="fa-regular fa-sun"></i>
+                        </div>
+                        <h3 class="prediction-text text-clear">No rain expected tomorrow! ☀️</h3>
+                    <% } %>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Condition</span>
+                        <span class="detail-value" style="text-transform: capitalize;"><%= result.description %></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Temperature</span>
+                        <span class="detail-value"><%= result.tempSummary %></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Precip Chance</span>
+                        <span class="detail-value"><%= result.pop %>%</span>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </main>
+</body>
+</html>
